@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 从官方 CDN 导入 axios.min.js -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <style>
+    body {
+      background-color: #eee;
+    }
+
+    .content {
+      margin: 20px;
+    }
+
+    img {
+      margin: 1.5rem 0;
+      max-width: 100%;
+    }
+
+    .main {
+      background-color: #fff;
+      border-radius: 20px;
+      /* width: 70%; */
+      margin: auto;
+    }
+
+    blockquote {
+      display: block;
+      padding: 16px;
+      margin: 0 0 24px;
+      border-left: 8px solid #dddfe4;
+      background: #eef0f4;
+      overflow: auto;
+      word-break: break-word !important;
+    }
+
+    pre {
+      overflow: auto;
+      background-color: #282c34;
+      color: white;
+    }
+
+    #content_views.markdown_views>.toc ul {
+      margin: 0;
+      padding: 0;
+      padding-left: 48px;
+    }
+
+    .markdown_views a {
+      color: #4ea1db;
+      text-decoration: none;
+    }
+
+    ul>li {
+      margin-top: 0.7rem;
+    }
+
+    p {
+      color: #4d4d4d;
+      line-height: 1.8rem;
+    }
+
+    .prism-atom-one-dark .prism .token.constant,
+    .prism-atom-one-dark .prism .token.deleted,
+    .prism-atom-one-dark .prism .token.number,
+    .prism-atom-one-dark .prism .token.property,
+    .prism-atom-one-dark .prism .token.regex,
+    .prism-atom-one-dark .prism .token.symbol {
+      color: #98c379;
+    }
+
+    .prism-atom-one-dark .prism .token.keyword {
+      color: #c678dd;
+    }
+
+    .prism-atom-one-dark .prism .token.function {
+      color: #61aeee;
+    }
+
+    .prism .token.comment {
+      color: #5c6370;
+    }
+
+    .markdown_views.prism-atom-one-dark pre code {
+      background-color: #282c34;
+      color: #abb2bf;
+    }
+
+    .markdown_views code {
+      color: #c7254e;
+      background-color: #f9f2f4;
+      border-radius: 2px;
+    }
+
+    .markdown_views table {
+      border: 1px solid black;
+      border-collapse: collapse;
+      display: table;
+      width: 100%;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    table>* tr td {
+      border: 1px solid black;
+    }
+
+    .markdown_views p {
+      font-size: 16px;
+      color: #4d4d4d;
+      font-weight: 400;
+      line-height: 26px;
+      margin: 0 0 16px;
+      overflow: hidden;
+      overflow-x: auto;
+    }
+
+    .katex .fontsize-ensurer.reset-size6.size3,
+    .katex .sizing.reset-size6.size3 {
+      font-size: 0.7em;
+    }
+
+    .katex .vlist>span>span {
+      display: inline-block;
+    }
+
+    .htmledit_views pre code,
+    .htmledit_views pre code div,
+    .htmledit_views pre code span {
+      font-size: 14px;
+    }
+
+    .headerWrapper {
+      padding: 10px;
+      margin: auto;
+      background-color: #fff;
+      border-radius: 20px;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .tag {
+      background-color: #ecf5ff;
+      border-color: #d9ecff;
+      height: 32px;
+      padding: 0 10px;
+      line-height: 30px;
+      font-size: 12px;
+      color: #409eff;
+      border-width: 1px;
+      border-style: solid;
+      border-radius: 4px;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
+
+    .icon-star:before {
+      content: "\e9d9";
+      margin-right: 0.5em;
+    }
+
+    .pointer {
+      cursor: pointer;
+    }
+
+    @font-face {
+      font-family: "icomoon";
+      src: url("fonts/icomoon.eot?b2bgbk");
+      src: url("fonts/icomoon.eot?b2bgbk#iefix") format("embedded-opentype"),
+        url("fonts/icomoon.ttf?b2bgbk") format("truetype"),
+        url("fonts/icomoon.woff?b2bgbk") format("woff"),
+        url("fonts/icomoon.svg?b2bgbk#icomoon") format("svg");
+      font-weight: normal;
+      font-style: normal;
+      font-display: block;
+    }
+
+    .icon-heart:before {
+      content: "\e9da";
+      margin-right: 0.5em;
+    }
+
+    [class^="icon-"],
+    [class*=" icon-"] {
+      /* use !important to prevent issues with browser extensions that change fonts */
+      font-family: "icomoon" !important;
+      font-style: normal;
+      font-weight: normal;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+
+      /* Better Font Rendering =========== */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .footer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      height: 4rem;
+      background-color: #eee;
+      bottom: 0;
+    }
+
+    .operation {
+      position: absolute;
+      right: 1rem;
+    }
+
+    i {
+      cursor: pointer;
+    }
+
+    p {
+      overflow: hidden;
+    }
+  </style>
+  <title>文章</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+</head>
+
+<body>
+  <div id="app">
+    <div class="headerWrapper">
+      <el-card class="box-card">
+        <div slot="header" class="clearfix">
+          <span class="title">{{ articleInfomation.articleTitle }}</span>
+        </div>
+        <span>文章标签：</span><span class="tag" v-for="key in keywords" style="margin-left: 10px">{{ key }}</span>
+        <div>
+          浏览：{{ articleInfomation.viewCount }}</i>
+          收藏：{{ articleInfomation.collect }}</i>
+        </div>
+      </el-card>
+    </div>
+    <div>
+      <div class="mainbox">
+        <!-- <Title :isCollected="isCollected"></Title> -->
+        <div class="main">
+          <div v-html="content" class="content"></div>
+        </div>
+        <!-- <Footer
+        :articleInfomation="articleInfomation"
+        :keywords="articleInfomation.keywords"
+        :isLiked="isLiked"
+        :isCollected="isCollected"
+      ></Footer> -->
+      </div>
+    </div>
+    <div class="footer">
+      <div class="operation">
+        <span class="icon-heart pointer" @click="like(this)" :style="{ color: isLiked ? 'red' : 'black' }">点赞 {{
+          articleInfomation.likeCount }}</span>
+        <span class="icon-star pointer" :style="{ color: isCollected ? 'red' : 'black' }" @click="collect(this)">收藏{{
+          articleInfomation.collect }}</span>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+  const request = () => { };
+  var app = new Vue({
+    el: "#app",
+    data() {
+      return {
+        content: "",
+        articleInfomation: {},
+        isLiked: false,
+        isCollected: false,
+
+      };
+    },
+    computed: {
+      articleContent() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get("articleId");
+        const token = urlParams.get('token')
+        return axios.get("/article/getContent?articleId=" + articleId, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+      },
+      articleInfo() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get("articleId");
+        const token = urlParams.get('token')
+        return axios.get("/article/getArticleInfo?articleId=" + articleId, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+      },
+      likeInfo() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get("articleId");
+        const token = urlParams.get('token')
+        return axios.get("/api/checkLikeAndCollection?articleId=" + articleId, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+      }
+    },
+    created() {
+      var that = this;
+      //获取article具体内容
+      this.articleContent
+        .then(response => {
+          let str = response.data.data[0].content;
+          let regex = /width:\s*500px\s*;/g; // 匹配所有的 width:500px;
+          let result = str.replace(regex, ''); // 删除匹配到的所有 width:500px;
+
+          regex = /src="([^"]+)"/g; // 匹配src属性中的链接
+          result = result.replace(
+            regex,
+            'src="http://localhost:3333/article/getCSDNImg/?url=$1"'
+          );
+
+          that.content = result + "<br/><br/><br/>"; // 更新 content
+        })
+        .catch(response => {
+          console.log(response);
+        });
+      this.articleInfo
+        .then(response => {
+          that.articleInfomation = response.data[0];
+          that.keywords = response.data[0].keywords.split(" ");
+          document.title = response.data[0].articleTitle
+        })
+        .catch(response => {
+          console.log(response);
+        });
+      this.likeInfo
+        .then(response => {
+          console.log(response)
+          if (response.data.type.includes("like")) {
+            that.isLiked = true;
+          }
+          if (response.data.type.includes("collection")) {
+            that.isCollected = true;
+          }
+        })
+        .catch(response => {
+          console.log(response);
+        });
+    },
+    methods: {
+      //修改喜欢和收藏数据表
+      updateLikeAndCollection(type, isRemove) {
+        const token = (new URLSearchParams(window.location.search)).get('token')
+        axios.post("/api/updateLikeAndCollection", {
+          articleId: this.articleInfomation.articleId,
+          type: type,
+          isRemove: isRemove
+        }, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        })
+          .then(response => {
+            if (response.data.type.includes("like")) {
+              this.isLiked = true;
+            }
+            if (response.data.type.includes("collection")) {
+              this.isCollected = true;
+            }
+          })
+          .catch(response => {
+            console.log(response);
+          });
+      },
+      keywordsEdit(route) {
+        const token = (new URLSearchParams(window.location.search)).get('token')
+        console.log(token)
+        axios.post(route, {
+          articleKeywords: this.articleInfomation.keywords
+        }, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        })
+          .then(res => {
+            console.log(res);
+          })
+          .catch();
+      },
+      like() {
+        this.isLiked = !this.isLiked;
+        if (this.isLiked) {
+          this.articleInfomation.likeCount = this.articleInfomation.likeCount + 1;
+        } else {
+          this.articleInfomation.likeCount = this.articleInfomation.likeCount - 1;
+        }
+        this.updateLikeAndCollection("like", !this.isLiked);
+        this.$el.style.setProperty(
+          "--icon-heart-color",
+          this.isLiked ? "red" : "black"
+        );
+        //收藏和喜欢不会同时修改个人信息
+        if (!this.isCollected && this.isLiked) {
+          this.keywordsEdit("/api/keywordPlus");
+        } else if (!this.isCollected && !this.isLiked) {
+          this.keywordsEdit("/api/keywordSubtract");
+        }
+      },
+      collect() {
+        this.isCollected = !this.isCollected;
+        if (this.isCollected) {
+          this.articleInfomation.collect = this.articleInfomation.collect + 1;
+        } else {
+          this.articleInfomation.collect = this.articleInfomation.collect - 1;
+        }
+        this.updateLikeAndCollection("collection", !this.isCollected);
+        this.$el.style.setProperty(
+          "--icon-star-color",
+          this.isCollected ? "red" : "black"
+        );
+        //收藏和喜欢不会同时修改个人信息
+        if (this.isCollected && !this.isLiked) {
+          this.keywordsEdit("/api/keywordPlus");
+        } else if (!this.isCollected && !this.isLiked) {
+          this.keywordsEdit("/api/keywordSubtract");
+        }
+      }
+    }
+  });
+
+</script>
+
+</html>
